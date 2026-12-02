@@ -21,8 +21,8 @@ export const SHOW_NEXT_STOP = true
 export const NEXT_STOP = {
   eventName: 'To be announced',
   day: 'TBA',
-  date: '2026-11-20',
-  location: 'Maynardville Park, Wynberg',
+  date: '2026-12-05',
+  location: 'Kindred Market',
   area: '',
   startTime: '',
   endTime: '',
