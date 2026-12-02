@@ -22,7 +22,7 @@ export const NEXT_STOP = {
   eventName: 'To be announced',
   day: 'TBA',
   date: '2026-12-05',
-  location: 'Kindred Market',
+  location: 'Timour Hall Villa, St Joans Road, Plumstead, Cape Town',
   area: '',
   startTime: '',
   endTime: '',
