@@ -80,11 +80,11 @@ export default function ReviewsPage() {
                 className="h-6 w-6 object-contain opacity-85"
                 draggable={false}
               />
-              <span className="h-[1px] w-6 bg-[#E8176D]/60" aria-hidden="true" />
-              <span className="text-[12px] font-bold uppercase tracking-[0.24em] text-[#E8176D]">
+              <span className="hidden h-[1px] w-6 bg-[#E8176D]/60 sm:block" aria-hidden="true" />
+              <span className="whitespace-nowrap text-[11px] font-bold uppercase tracking-[0.2em] text-[#E8176D] sm:text-[12px] sm:tracking-[0.24em]">
                 The Naughty Berry Club
               </span>
-              <span className="h-[1px] w-6 bg-[#E8176D]/60" aria-hidden="true" />
+              <span className="hidden h-[1px] w-6 bg-[#E8176D]/60 sm:block" aria-hidden="true" />
             </motion.div>
 
             <div className="relative mt-6">
@@ -182,7 +182,7 @@ export default function ReviewsPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="nb-card-berry relative overflow-hidden px-8 py-14 text-center md:px-20 md:py-16"
+            className="nb-card-berry relative overflow-hidden px-5 py-14 text-center sm:px-8 md:px-20 md:py-16"
           >
             <div
               aria-hidden="true"
@@ -206,14 +206,14 @@ export default function ReviewsPage() {
                 href="https://www.instagram.com/naughtyberrycpt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="nb-pill inline-flex items-center gap-2 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-[#E8176D] transition-transform hover:-translate-y-0.5"
+                className="nb-pill inline-flex items-center gap-2 whitespace-nowrap px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#E8176D] transition-transform hover:-translate-y-0.5 sm:px-7 sm:text-[12px] sm:tracking-[0.18em]"
               >
                 <Instagram size={15} />
                 Tag @naughtyberrycpt
               </a>
               <a
                 href="/quote"
-                className="group inline-flex items-center gap-2 rounded-full border border-white/50 px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.18em] text-white transition-colors hover:bg-white/10"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/50 px-5 py-3.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-colors hover:bg-white/10 sm:px-7 sm:text-[12px] sm:tracking-[0.18em]"
               >
                 Book us for your event
                 <ArrowRight size={14} className="transition-transform duration-300 group-hover:translate-x-1" />
