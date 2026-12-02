@@ -18,7 +18,7 @@ const ORIGIN = 'https://naughtyberry.co.za'
 
 /** The routes that exist. Anything else is a 404 and gets no canonical at all —
  *  pointing a dead URL at a real page invites Google to index the dead one. */
-const KNOWN = new Set(['/', '/story', '/quote', '/privacy-policy', '/cookie-policy', '/terms'])
+const KNOWN = new Set(['/', '/story', '/reviews', '/quote', '/privacy-policy', '/cookie-policy', '/terms'])
 
 function upsert(selector: string, create: () => HTMLElement, href: string) {
   let el = document.head.querySelector<HTMLElement>(selector)

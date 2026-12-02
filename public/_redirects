@@ -6,6 +6,7 @@
 # sitting on disk as files.
 /                 /index.html   200
 /story            /index.html   200
+/reviews          /index.html   200
 /quote            /index.html   200
 /privacy-policy   /index.html   200
 /cookie-policy    /index.html   200

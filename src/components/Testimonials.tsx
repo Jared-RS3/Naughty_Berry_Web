@@ -10,49 +10,11 @@ import {
 } from 'framer-motion'
 import { useMediaQuery } from '../hooks/useIsMobile'
 import { usePinProgress } from '../hooks/usePinProgress'
+import { REVIEWS } from '../data/reviews'
+import ReviewCard from './ReviewCard'
+import SeeAllReviewsCta from './SeeAllReviewsCta'
 
-const TESTIMONIALS = [
-  {
-    quote: 'The strawberry cups look so yummy. Definitely a balanced diet.',
-    name: 'Quaanitah',
-    handle: '@quaanitah',
-  },
-  {
-    quote: 'The strawberries are always so so fresh and juicy and chocolate is just too good 😊',
-    name: 'Milkshaikk',
-    handle: '@milkshaikk_',
-  },
-  {
-    quote: 'My favourite sweet treat ever!!',
-    name: 'Milkshaikk',
-    handle: '@milkshaikk_',
-  },
-  {
-    quote: 'NEVER DISAPPOINTS! Always so fresh and tasty! ❤️',
-    name: 'Naailah H.',
-    handle: '@naailah_h',
-  },
-  {
-    quote: "Also, AMAZING service. Just chef's kiss 🤌",
-    name: 'Aadielah Solomon',
-    handle: '@aadielahsolomon',
-  },
-  {
-    quote: 'super friendly staff! strawberries & brownies are ALWAYS covered in a generous amount of chocolate 🥰',
-    name: 'Aadielah Solomon',
-    handle: '@aadielahsolomon',
-  },
-  {
-    quote: 'Most delicious strawberries I’ve ever tasted! 😋',
-    name: 'Ammaarah B.',
-    handle: '@ammaarah.b',
-  },
-  {
-    quote: 'It was an absolute pleasure having you as part of our wedding. Thank you for your wonderful service and yummy treats(as always) it was definitely a hit among the guests! 😊',
-    name: 'S Mia',
-    handle: '',
-  },
-]
+const TESTIMONIALS = REVIEWS
 
 /**
  * Two reviewers left more than one quote, so a straight `offset + i` window can
@@ -105,53 +67,6 @@ const REVEAL_ORDER_MOBILE = [0, 3, 1, 2]
 const SLIDE_EASE = cubicBezier(0.22, 1, 0.36, 1)
 
 const PINK = '#E8176D'
-const CREAM = '#FFF9ED'
-
-function Stars() {
-  return (
-    <div className="flex gap-[3px] mt-0.5" aria-label="5 out of 5 stars">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <svg key={i} viewBox="0 0 24 24" className="w-[9px] h-[9px]" fill={PINK} aria-hidden="true">
-          <path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7L5.8 21l1.6-7L2 9.2l7.1-.6L12 2z" />
-        </svg>
-      ))}
-    </div>
-  )
-}
-
-function ReviewCard({ t, compact = false }: { t: (typeof TESTIMONIALS)[number]; compact?: boolean }) {
-  return (
-    <div
-      className={`rounded-[20px] text-left ${compact ? 'p-3.5' : 'p-5'}`}
-      style={{ background: CREAM, boxShadow: '0 18px 40px rgba(180, 40, 95, 0.12)' }}
-    >
-      <div className={`flex items-center gap-2.5 ${compact ? 'mb-2' : 'mb-3'}`}>
-        <div
-          className={`rounded-full flex items-center justify-center font-bold text-white shrink-0 ${
-            compact ? 'w-7 h-7 text-[11px]' : 'w-9 h-9 text-xs'
-          }`}
-          style={{ background: 'linear-gradient(135deg, #E8143C, #C01057)' }}
-          aria-hidden="true"
-        >
-          {t.name[0]}
-        </div>
-        <div>
-          <p
-            className={`font-extrabold tracking-[0.08em] uppercase ${compact ? 'text-[10px]' : 'text-[11px]'}`}
-            style={{ color: PINK }}
-          >
-            {t.name}
-          </p>
-          <Stars />
-        </div>
-      </div>
-      <p className={`leading-relaxed text-[#6E5A62] ${compact ? 'text-[11.5px]' : 'text-[13px]'}`}>
-        {t.quote}
-      </p>
-    </div>
-  )
-}
-
 /** One scattered card slot, revealed by scroll progress through the pinned run. */
 function RevealSlot({
   progress,
@@ -392,6 +307,14 @@ export default function Testimonials() {
                   </RevealSlot>
                 </div>
               ))}
+
+              {/* "See all reviews" — tucked under the cup, arrives with the headline */}
+              <motion.div
+                style={pinned ? { opacity: eyebrowOpacity } : undefined}
+                className="absolute inset-x-0 bottom-[1%] z-30 flex justify-center"
+              >
+                <SeeAllReviewsCta />
+              </motion.div>
             </div>
           </div>
         </div>
@@ -511,8 +434,9 @@ export default function Testimonials() {
                   </div>
                 ))}
 
-                {/* Prev / next — cycles which reviews fill the four slots */}
-                <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-center gap-5">
+                {/* Prev / next — cycles which reviews fill the four slots, with
+                    the "See all reviews" pill seated between them */}
+                <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-center gap-2">
                   <button
                     type="button"
                     onClick={() => shift(-1)}
@@ -524,6 +448,7 @@ export default function Testimonials() {
                       <path d="M15 19l-7-7 7-7" />
                     </svg>
                   </button>
+                  <SeeAllReviewsCta compact />
                   <button
                     type="button"
                     onClick={() => shift(1)}

@@ -19,6 +19,7 @@ const Testimonials= lazy(() => import('./components/Testimonials'))
 const Gallery     = lazy(() => import('./components/Gallery'))
 const Footer      = lazy(() => import('./components/Footer'))
 const StoryPage   = lazy(() => import('./components/StoryPage'))
+const ReviewsPage = lazy(() => import('./components/ReviewsPage'))
 const QuotePage   = lazy(() => import('./components/QuotePage'))
 const PrivacyPolicyPage = lazy(() => import('./components/PrivacyPolicyPage'))
 const CookiePolicyPage  = lazy(() => import('./components/CookiePolicyPage'))
@@ -30,6 +31,7 @@ const NewsletterEnvelope = lazy(() => import('./components/NewsletterEnvelope'))
  *  public/_redirects — no router dependency for the handful of pages here. */
 const ROUTES: Record<string, React.LazyExoticComponent<() => React.ReactElement>> = {
   '/story': StoryPage,
+  '/reviews': ReviewsPage,
   '/quote': QuotePage,
   // The footer and the quote form's consent line link to these three. Without a
   // route the SPA fallback served them the home page instead — worse than a 404,
