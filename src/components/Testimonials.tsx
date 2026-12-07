@@ -14,7 +14,7 @@ import { REVIEWS } from '../data/reviews'
 import ReviewCard from './ReviewCard'
 import SeeAllReviewsCta from './SeeAllReviewsCta'
 
-const TESTIMONIALS = REVIEWS
+const TESTIMONIALS = REVIEWS.filter((review) => !review.allReviewsOnly)
 
 /**
  * Two reviewers left more than one quote, so a straight `offset + i` window can

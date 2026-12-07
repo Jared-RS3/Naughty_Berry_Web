@@ -57,10 +57,10 @@ export default function ReviewCard({
           {large && t.handle && (
             <p className="text-[11px] text-[#7A3B5E]/60">{t.handle}</p>
           )}
-          <Stars size={large ? 11 : 9} />
+          {t.rating !== null && <Stars size={large ? 11 : 9} />}
         </div>
       </figcaption>
-      <blockquote className={`leading-relaxed text-[#6E5A62] ${quoteSize}`}>{t.quote}</blockquote>
+      <blockquote className={`whitespace-pre-line leading-relaxed text-[#6E5A62] ${quoteSize}`}>{t.quote}</blockquote>
     </figure>
   )
 }

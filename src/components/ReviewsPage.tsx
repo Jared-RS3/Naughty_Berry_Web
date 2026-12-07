@@ -62,7 +62,7 @@ export default function ReviewsPage() {
     window.scrollTo(0, 0)
   }, [])
 
-  const people = new Set(REVIEWS.map((r) => r.name)).size
+  const ratedReviews = REVIEWS.filter((r) => r.rating !== null).length
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FFDCEA] text-[#2D1225]">
@@ -128,8 +128,7 @@ export default function ReviewsPage() {
             </div>
 
             <motion.p variants={RISE} className="mx-auto mt-6 max-w-xl text-[17px] leading-[1.7] text-[#7A3B5E]">
-              Sweet words from the Cape Town crowd. {REVIEWS.length} reviews from {people} happy berry
-              lovers, and every single one is five stars.
+              Sweet words from the Cape Town crowd. {REVIEWS.length} reviews from happy berry lovers.
             </motion.p>
 
             <motion.div variants={POP} className="mt-6 flex justify-center">
@@ -150,7 +149,7 @@ export default function ReviewsPage() {
                     </motion.svg>
                   ))}
                 </span>
-                <span className="sr-only">Rated 5 out of 5 across {REVIEWS.length} reviews</span>
+                <span className="sr-only">Rated 5 out of 5 across {ratedReviews} reviews</span>
               </div>
             </motion.div>
           </motion.div>
