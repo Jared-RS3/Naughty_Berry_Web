@@ -22,7 +22,7 @@ export const NEXT_STOP = {
   eventName: 'To be announced',
   day: 'TBA',
   date: '2026-12-05',
-  location: 'Timour Hall Villa, St Joans Road, Plumstead, Cape Town',
+  location: 'Youngsfield, Cape Town, 7700',
   area: '',
   startTime: '',
   endTime: '',
