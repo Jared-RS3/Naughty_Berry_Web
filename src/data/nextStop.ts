@@ -21,7 +21,7 @@ export const SHOW_NEXT_STOP = true
 export const NEXT_STOP = {
   eventName: 'To be announced',
   day: 'TBA',
-  date: '2026-12-05',
+  date: '2026-12-11',
   location: 'Youngsfield, Cape Town, 7700',
   area: '',
   startTime: '',
