@@ -10,7 +10,7 @@
  * What the tag says is decided by `day`:
  *   • a weekday, e.g. 'Saturday'  → "Next stop drops Saturday"
  *   • 'Location'                  → "Next stop <eventName>"
- *   • 'TBA'                       → "Maynardville Park, Wynberg"
+ *   • 'TBA'                       → "Revere Market (Maynardville Garden Market)"
  *
  * `location` is the address the tag opens in Google Maps when tapped.
  * `date` is YYYY-MM-DD; leave it '' if you don't want a date shown.
@@ -21,8 +21,8 @@ export const SHOW_NEXT_STOP = true
 export const NEXT_STOP = {
   eventName: 'To be announced',
   day: 'TBA',
-  date: '2026-12-11',
-  location: 'Youngsfield, Cape Town, 7700',
+  date: '2026-12-16',
+  location: 'Maynardville Park, Wynberg, Cape Town',
   area: '',
   startTime: '',
   endTime: '',
